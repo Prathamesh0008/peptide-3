@@ -53,7 +53,7 @@ export function AccountDashboard({
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-4 border border-rule bg-white p-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 border border-rule bg-marine-soft p-6">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.16em] text-sage">
             Signed in ({initialUser.role})
@@ -61,13 +61,13 @@ export function AccountDashboard({
           <h2 className="mt-1 font-serif text-2xl font-semibold text-ink">
             {initialUser.name}
           </h2>
-          <p className="text-sm text-ink-muted">{initialUser.email}</p>
+          <p className="text-base text-ink-muted">{initialUser.email}</p>
         </div>
-        <div className="flex gap-3">
+        <div className="flex gap-4">
           {initialUser.role === "admin" ? (
             <Link
               href="/admin"
-              className="bg-marine px-4 py-2 text-xs font-semibold text-porcelain"
+              className="bg-sage px-4 py-2 text-xs font-semibold text-marine"
             >
               Open Admin Console
             </Link>
@@ -75,7 +75,7 @@ export function AccountDashboard({
           <button
             type="button"
             onClick={signOut}
-            className="border border-rule bg-porcelain px-4 py-2 text-xs font-semibold text-ink hover:border-marine"
+            className="border border-rule bg-porcelain px-4 py-2 text-xs font-semibold text-marine hover:bg-sage"
           >
             Sign out
           </button>
@@ -85,7 +85,7 @@ export function AccountDashboard({
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         <form
           onSubmit={saveProfile}
-          className="space-y-4 border border-rule bg-white p-6 lg:col-span-5"
+          className="space-y-4 border border-rule bg-marine-soft p-6 lg:col-span-5"
         >
           <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-ink">
             Profile Details
@@ -99,7 +99,7 @@ export function AccountDashboard({
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="mt-1 w-full border border-rule bg-porcelain px-3 py-2 text-sm"
+              className="mt-1 w-full border border-rule bg-marine px-4 py-2 text-base"
             />
           </div>
           <div>
@@ -110,7 +110,7 @@ export function AccountDashboard({
               id="prof-phone"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="mt-1 w-full border border-rule bg-porcelain px-3 py-2 text-sm"
+              className="mt-1 w-full border border-rule bg-marine px-4 py-2 text-base"
             />
           </div>
           <div>
@@ -121,13 +121,13 @@ export function AccountDashboard({
               id="prof-inst"
               value={institution}
               onChange={(e) => setInstitution(e.target.value)}
-              className="mt-1 w-full border border-rule bg-porcelain px-3 py-2 text-sm"
+              className="mt-1 w-full border border-rule bg-marine px-4 py-2 text-base"
             />
           </div>
           <button
             type="submit"
             disabled={busy}
-            className="bg-marine px-5 py-2.5 text-xs font-semibold text-porcelain hover:bg-marine-soft"
+            className="bg-sage px-6 py-2 text-xs font-semibold text-marine hover:bg-porcelain"
           >
             {busy ? "Saving…" : "Save profile"}
           </button>
@@ -138,12 +138,12 @@ export function AccountDashboard({
           ) : null}
         </form>
 
-        <section className="border border-rule bg-white p-6 lg:col-span-7">
+        <section className="border border-rule bg-marine-soft p-6 lg:col-span-7">
           <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-ink">
             Order History ({orders.length})
           </h3>
           {orders.length === 0 ? (
-            <p className="mt-4 text-sm text-ink-muted">
+            <p className="mt-4 text-base text-ink-muted">
               No demo orders placed under this account yet.
             </p>
           ) : (
@@ -151,7 +151,7 @@ export function AccountDashboard({
               {orders.map((ord) => (
                 <li key={ord.id} className="flex flex-wrap items-center justify-between gap-4 py-4">
                   <div>
-                    <p className="font-mono text-sm font-semibold text-ink">
+                    <p className="font-mono text-base font-semibold text-ink">
                       {ord.orderNumber}
                     </p>
                     <p className="text-xs text-ink-muted">

@@ -129,7 +129,7 @@ export function StoreProviders({ initialUser, children }: { initialUser: ClientU
     <StoreContext.Provider value={value}>
       {children}
       {toast ? (
-        <div role="status" aria-live="polite" className="fixed bottom-4 left-1/2 z-[90] -translate-x-1/2 border border-marine bg-marine px-4 py-2.5 text-sm text-porcelain shadow-lg">
+        <div role="status" aria-live="polite" className="fixed bottom-4 left-1/2 z-[90] -translate-x-1/2 border border-marine bg-sage px-4 py-2 text-base text-marine font-semibold shadow-lg">
           {toast}
         </div>
       ) : null}

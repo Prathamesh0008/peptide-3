@@ -63,7 +63,7 @@ export function ProductDetailView({
       {topic ? (
         <Link
           href={`/topics/${topic.slug}`}
-          className="inline-flex items-center gap-2 border border-rule bg-paper-sage px-3.5 py-2 text-xs font-medium text-marine hover:border-marine"
+          className="inline-flex items-center gap-2 border border-rule bg-marine-soft/80 px-4 py-2 text-xs font-medium text-porcelain hover:border-marine"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           Return to topic {topic.index}: {topic.title}
@@ -73,7 +73,7 @@ export function ProductDetailView({
       {/* Top split: plate + buy controls */}
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <div className="relative aspect-square w-full overflow-hidden border border-rule bg-paper-sage">
+          <div className="relative aspect-square w-full overflow-hidden border border-rule bg-marine-soft/80">
             <Image
               src={product.imageUrl}
               alt={`${product.name} plate illustration`}
@@ -86,29 +86,29 @@ export function ProductDetailView({
         </div>
 
         <div className="lg:col-span-7">
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-sage">
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-sage">
             {product.shortCode} · {product.categoryName}
           </p>
-          <h1 className="mt-2 font-serif text-4xl leading-tight text-marine sm:text-5xl">
+          <h1 className="mt-2 font-serif text-5xl leading-tight text-porcelain sm:text-5xl">
             {product.name}
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted">
             {product.shortDescription}
           </p>
 
-          <div className="mt-6 border border-rule bg-white p-6">
-            <div className="flex flex-wrap items-baseline justify-between gap-3">
-              <div className="flex items-baseline gap-3">
-                <span className="font-serif text-3xl text-marine tabular-nums">
+          <div className="mt-6 border border-rule bg-marine-soft p-6">
+            <div className="flex flex-wrap items-baseline justify-between gap-4">
+              <div className="flex items-baseline gap-4">
+                <span className="font-serif text-2xl text-porcelain tabular-nums">
                   {formatInr(variant.pricePaise)}
                 </span>
                 {variant.compareAtPaise && variant.compareAtPaise > variant.pricePaise ? (
-                  <span className="text-sm text-ink-muted line-through tabular-nums">
+                  <span className="text-base text-ink-muted line-through tabular-nums">
                     {formatInr(variant.compareAtPaise)}
                   </span>
                 ) : null}
               </div>
-              <span className={`font-mono text-xs ${soldOut ? "text-red-700" : variant.stockQty <= variant.lowStockThreshold ? "text-amber-800" : "text-sage"}`}>
+              <span className={`font-mono text-xs ${soldOut ? "text-red-300" : variant.stockQty <= variant.lowStockThreshold ? "text-amber-300" : "text-sage"}`}>
                 {soldOut ? "Unavailable" : variant.stockQty <= variant.lowStockThreshold ? `Low stock (${variant.stockQty})` : `In stock (${variant.stockQty})`}
               </span>
             </div>
@@ -135,20 +135,20 @@ export function ProductDetailView({
             </div>
 
             {soldOut ? (
-              <form onSubmit={submitRestock} className="mt-5 border border-rule bg-paper-sage p-4">
-                <p className="text-xs font-semibold text-marine">Request restock alert (demo)</p>
+              <form onSubmit={submitRestock} className="mt-6 border border-rule bg-marine-soft/80 p-4">
+                <p className="text-xs font-semibold text-porcelain">Request restock alert (demo)</p>
                 <div className="mt-2 flex flex-col gap-2 sm:flex-row">
-                  <input type="email" required value={restockEmail} onChange={(e) => setRestockEmail(e.target.value)} placeholder="reader@example.com" className="flex-1 border border-rule bg-white px-3 py-2 text-sm" />
-                  <button type="submit" className="bg-marine px-4 py-2 text-xs font-medium text-porcelain">Notify me</button>
+                  <input type="email" required value={restockEmail} onChange={(e) => setRestockEmail(e.target.value)} placeholder="reader@example.com" className="flex-1 border border-rule bg-marine-soft px-4 py-2 text-base" />
+                  <button type="submit" className="bg-sage px-4 py-2 text-xs font-medium text-marine font-semibold">Notify me</button>
                 </div>
                 {restockMsg ? <p role="status" className="mt-2 text-xs text-sage">{restockMsg}</p> : null}
               </form>
             ) : (
-              <div className="mt-5 flex flex-wrap items-center gap-3">
-                <div className="inline-flex items-center border border-rule bg-porcelain">
-                  <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Decrease quantity" className="p-2.5 hover:bg-paper-sage"><Minus className="h-4 w-4" /></button>
-                  <span className="min-w-[2.5rem] text-center text-sm font-medium tabular-nums">{qty}</span>
-                  <button type="button" onClick={() => setQty((q) => Math.min(variant.stockQty, q + 1))} aria-label="Increase quantity" className="p-2.5 hover:bg-paper-sage"><Plus className="h-4 w-4" /></button>
+              <div className="mt-6 flex flex-wrap items-center gap-4">
+                <div className="inline-flex items-center border border-rule bg-marine-soft text-porcelain">
+                  <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Decrease quantity" className="p-2 hover:bg-marine-soft/80"><Minus className="h-4 w-4" /></button>
+                  <span className="min-w-[2.5rem] text-center text-base font-medium tabular-nums">{qty}</span>
+                  <button type="button" onClick={() => setQty((q) => Math.min(variant.stockQty, q + 1))} aria-label="Increase quantity" className="p-2 hover:bg-marine-soft/80"><Plus className="h-4 w-4" /></button>
                 </div>
                 <button
                   type="button"
@@ -157,7 +157,7 @@ export function ProductDetailView({
                     productName: product.name, variantLabel: variant.label, sku: variant.sku,
                     imageUrl: product.imageUrl, unitPricePaise: variant.pricePaise,
                   }, qty, true)}
-                  className="flex-1 bg-marine px-6 py-3 text-sm font-medium text-porcelain hover:bg-marine-soft"
+                  className="flex-1 bg-sage px-6 py-4 text-base font-semibold text-marine hover:bg-porcelain"
                 >
                   Add {qty} to folio cart · {formatInr(lineTotal)}
                 </button>
@@ -168,14 +168,14 @@ export function ProductDetailView({
       </div>
 
       {/* Accessible mobile contents menu */}
-      <details className="border border-rule bg-paper-sage p-4 lg:hidden">
-        <summary className="cursor-pointer font-mono text-xs font-semibold uppercase tracking-[0.16em] text-marine">
+      <details className="border border-rule bg-marine-soft/80 p-4 lg:hidden">
+        <summary className="cursor-pointer font-mono text-xs font-semibold uppercase tracking-[0.16em] text-porcelain">
           Contents index
         </summary>
-        <ul className="mt-3 grid grid-cols-2 gap-2 text-sm">
+        <ul className="mt-4 grid grid-cols-2 gap-2 text-base">
           {SECTIONS.map((s) => (
             <li key={s.id}>
-              <a href={`#${s.id}`} className="text-marine underline underline-offset-4">
+              <a href={`#${s.id}`} className="text-porcelain underline underline-offset-4">
                 {s.label}
               </a>
             </li>
@@ -186,12 +186,12 @@ export function ProductDetailView({
       {/* Desktop sticky section index + linkable monograph body */}
       <div className="grid grid-cols-1 gap-10 border-t border-rule pt-10 lg:grid-cols-12">
         <aside className="hidden lg:col-span-3 lg:block">
-          <nav aria-label="Product sections" className="sticky top-24 border-l border-rule pl-5">
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-sage">Contents</p>
-            <ul className="mt-3 space-y-2.5 text-sm">
+          <nav aria-label="Product sections" className="sticky top-24 border-l border-rule pl-6">
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-sage">Contents</p>
+            <ul className="mt-4 space-y-2.5 text-base">
               {SECTIONS.map((s) => (
                 <li key={s.id}>
-                  <a href={`#${s.id}`} className="text-ink-muted hover:text-marine hover:underline underline-offset-4">
+                  <a href={`#${s.id}`} className="text-ink-muted hover:text-porcelain hover:underline underline-offset-4">
                     {s.label}
                   </a>
                 </li>
@@ -202,43 +202,43 @@ export function ProductDetailView({
 
         <div className="space-y-12 lg:col-span-9">
           <section id="overview" className="scroll-mt-24">
-            <h2 className="font-serif text-3xl text-marine">Overview</h2>
-            <p className="mt-3 text-base leading-relaxed text-ink-muted">{product.description}</p>
+            <h2 className="font-serif text-2xl text-porcelain">Overview</h2>
+            <p className="mt-4 text-base leading-relaxed text-ink-muted">{product.description}</p>
           </section>
 
           <section id="specifications" className="scroll-mt-24 border-t border-rule pt-8">
-            <h2 className="font-serif text-3xl text-marine">Specifications</h2>
-            <dl className="mt-4 divide-y divide-rule border-y border-rule text-sm">
+            <h2 className="font-serif text-2xl text-porcelain">Specifications</h2>
+            <dl className="mt-4 divide-y divide-rule border-y border-rule text-base">
               {Object.entries(product.specs).map(([k, v]) => (
-                <div key={k} className="flex justify-between gap-4 py-3">
+                <div key={k} className="flex justify-between gap-4 py-4">
                   <dt className="text-ink-muted">{k}</dt>
-                  <dd className="font-medium text-marine">{v}</dd>
+                  <dd className="font-medium text-porcelain">{v}</dd>
                 </div>
               ))}
-              <div className="flex justify-between gap-4 py-3">
+              <div className="flex justify-between gap-4 py-4">
                 <dt className="text-ink-muted">Active Variant SKU</dt>
-                <dd className="font-mono text-marine">{variant.sku}</dd>
+                <dd className="font-mono text-porcelain">{variant.sku}</dd>
               </div>
             </dl>
           </section>
 
           <section id="documents" className="scroll-mt-24 border-t border-rule pt-8">
-            <h2 className="font-serif text-3xl text-marine">Documents</h2>
+            <h2 className="font-serif text-2xl text-porcelain">Documents</h2>
             {product.document?.status === "available" ? (
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border border-rule bg-paper-sage p-5">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border border-rule bg-marine-soft/80 p-6">
                 <div>
-                  <p className="font-mono text-xs font-semibold text-marine">{product.document.batchCode}</p>
+                  <p className="font-mono text-xs font-semibold text-porcelain">{product.document.batchCode}</p>
                   <p className="mt-1 text-xs text-ink-muted">
                     {product.document.purityDemoValue} · Issued {product.document.issuedDate} · Watermarked sample
                   </p>
                 </div>
-                <a href={`/api/documents/${product.document.id}/pdf`} className="inline-flex items-center gap-2 bg-marine px-4 py-2 text-xs font-medium text-porcelain">
+                <a href={`/api/documents/${product.document.id}/pdf`} className="inline-flex items-center gap-2 bg-sage px-4 py-2 text-xs font-medium text-marine font-semibold">
                   <Download className="h-3.5 w-3.5" />
                   Download Sample PDF
                 </a>
               </div>
             ) : (
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border border-amber-700/30 bg-amber-50 p-5 text-sm text-amber-950">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border border-amber-700/30 bg-amber-950/60 p-6 text-base text-amber-200">
                 <div className="flex items-start gap-2">
                   <FileWarning className="mt-0.5 h-4 w-4 shrink-0" />
                   <p>Evidence omitted honestly: no downloadable sample PDF is currently attached for this entry.</p>
@@ -251,38 +251,38 @@ export function ProductDetailView({
           </section>
 
           <section id="glossary" className="scroll-mt-24 border-t border-rule pt-8">
-            <h2 className="font-serif text-3xl text-marine">Glossary</h2>
+            <h2 className="font-serif text-2xl text-porcelain">Glossary</h2>
             <dl className="mt-4 space-y-4">
               {(topic?.glossaryTerms ?? [{ term: "Synthetic Placeholder", definition: "A fictional catalogue value created solely for local storefront demonstration." }]).map((g) => (
                 <div key={g.term} className="border-l-2 border-sage pl-4">
-                  <dt className="font-serif text-lg text-marine">{g.term}</dt>
-                  <dd className="mt-1 text-sm text-ink-muted">{g.definition}</dd>
+                  <dt className="font-serif text-base text-porcelain">{g.term}</dt>
+                  <dd className="mt-1 text-base text-ink-muted">{g.definition}</dd>
                 </div>
               ))}
             </dl>
           </section>
 
           <section id="sources" className="scroll-mt-24 border-t border-rule pt-8">
-            <h2 className="font-serif text-3xl text-marine">Sources</h2>
-            <p className="mt-3 text-sm text-ink-muted">
+            <h2 className="font-serif text-2xl text-porcelain">Sources</h2>
+            <p className="mt-4 text-base text-ink-muted">
               No external clinical or efficacy publications are cited for fictional demonstration entries.
             </p>
-            <ul className="mt-3 space-y-2 text-xs text-ink-muted">
+            <ul className="mt-4 space-y-2 text-xs text-ink-muted">
               {(topic?.sources ?? [{ code: "DEMO-INTERNAL", note: "Local SQLite seed descriptor only." }]).map((s) => (
                 <li key={s.code}>
-                  <span className="font-mono font-semibold text-marine">{s.code}</span> — {s.note}
+                  <span className="font-mono font-semibold text-porcelain">{s.code}</span> — {s.note}
                 </li>
               ))}
             </ul>
           </section>
 
           <section id="faqs" className="scroll-mt-24 border-t border-rule pt-8">
-            <h2 className="font-serif text-3xl text-marine">FAQs</h2>
+            <h2 className="font-serif text-2xl text-porcelain">FAQs</h2>
             <div className="mt-4 space-y-4">
               {faqGroups.flatMap((g) => g.items).map((item) => (
                 <div key={item.q} className="border-b border-rule pb-4">
-                  <h3 className="font-serif text-lg text-marine">{item.q}</h3>
-                  <p className="mt-1 text-sm text-ink-muted">{item.a}</p>
+                  <h3 className="font-serif text-base text-porcelain">{item.q}</h3>
+                  <p className="mt-1 text-base text-ink-muted">{item.a}</p>
                 </div>
               ))}
             </div>
@@ -292,7 +292,7 @@ export function ProductDetailView({
 
       {related.length > 0 ? (
         <section className="border-t border-rule pt-12">
-          <h2 className="font-serif text-3xl text-marine">Related folio entries</h2>
+          <h2 className="font-serif text-2xl text-porcelain">Related folio entries</h2>
           <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {related.map((r) => (
               <ProductCard key={r.id} product={r} topicSlug={topic?.slug} />

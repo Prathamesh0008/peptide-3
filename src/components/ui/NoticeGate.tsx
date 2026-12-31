@@ -7,7 +7,6 @@ import { siteConfig } from "@/config/site";
 
 type GateState = "checking" | "open" | "accepted" | "declined";
 const EVT = `${siteConfig.storagePrefix}_notice_evt`;
-
 function sub(cb: () => void) {
   window.addEventListener("storage", cb);
   window.addEventListener(EVT, cb);
@@ -37,48 +36,38 @@ export function NoticeGate() {
 
   return (
     <div
-      className="fixed inset-0 z-[120] flex items-center justify-center bg-marine/75 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-[120] flex items-center justify-center bg-marine/85 p-4 backdrop-blur-md"
       role="dialog" aria-modal="true" aria-labelledby="mf-gate-title"
       onKeyDown={(e) => { if (e.key === "Escape") setGate("declined"); }}
     >
-      <div className="w-full max-w-lg border border-rule bg-porcelain p-8 shadow-2xl">
+      <div className="glass-surface w-full max-w-lg rounded-2xl p-8 text-center">
+        <div className="inline-flex items-center gap-2 rounded-full bg-marine-soft/10 px-4 py-2 font-mono text-xs uppercase tracking-widest text-sage">
+          <BookOpen className="h-4 w-4" aria-hidden="true" />
+          <span>{siteConfig.noticeGate.eyebrow}</span>
+        </div>
+        <h2 id="mf-gate-title" className="mt-4 font-serif text-2xl text-porcelain">
+          {status === "declined" ? siteConfig.noticeGate.declineHeading : siteConfig.noticeGate.title}
+        </h2>
+        <p className="mt-4 text-base text-ink-muted">
+          {status === "declined" ? siteConfig.noticeGate.declineBody : siteConfig.noticeGate.body}
+        </p>
         {status === "declined" ? (
-          <>
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-sage">{siteConfig.name}</p>
-            <h2 id="mf-gate-title" className="mt-2 font-serif text-3xl text-marine">{siteConfig.noticeGate.declineHeading}</h2>
-            <p className="mt-3 text-sm leading-relaxed text-ink-muted">{siteConfig.noticeGate.declineBody}</p>
-            <div className="mt-5 flex gap-4 text-xs font-medium text-marine underline underline-offset-4">
-              <Link href="/research-use" onClick={() => setGate("accepted")}>Research-use notice</Link>
-              <Link href="/terms" onClick={() => setGate("accepted")}>Terms</Link>
-              <Link href="/privacy" onClick={() => setGate("accepted")}>Privacy</Link>
-            </div>
-            <button type="button" onClick={() => setGate("open")} className="mt-6 w-full bg-marine px-4 py-3 text-sm font-medium text-porcelain hover:bg-marine-soft">
-              Review acknowledgement
-            </button>
-          </>
+          <button type="button" onClick={() => setGate("open")} className="mt-6 w-full rounded-full bg-porcelain px-6 py-4 text-base font-semibold text-marine">
+            Review acknowledgement
+          </button>
         ) : (
-          <>
-            <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-sage">
-              <BookOpen className="h-4 w-4" aria-hidden="true" />
-              <span>{siteConfig.noticeGate.eyebrow}</span>
-            </div>
-            <h2 id="mf-gate-title" className="mt-3 font-serif text-3xl leading-tight text-marine">
-              {siteConfig.noticeGate.title}
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-ink-muted">{siteConfig.noticeGate.body}</p>
-            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
-              <button ref={ref} type="button" onClick={() => setGate("accepted")} className="flex-1 bg-marine px-5 py-3 text-sm font-medium text-porcelain hover:bg-marine-soft">
-                {siteConfig.noticeGate.confirmLabel}
-              </button>
-              <button type="button" onClick={() => setGate("declined")} className="border border-rule bg-paper-sage px-5 py-3 text-sm font-medium text-marine hover:border-marine">
-                {siteConfig.noticeGate.declineLabel}
-              </button>
-            </div>
-            <p className="mt-5 border-t border-rule pt-4 text-[11px] text-ink-muted">
-              Scoped strictly to {siteConfig.name} (port 3002). See <Link href="/terms" onClick={() => setGate("accepted")} className="underline">Terms</Link> and <Link href="/privacy" onClick={() => setGate("accepted")} className="underline">Privacy</Link>.
-            </p>
-          </>
+          <div className="mt-6 flex flex-col gap-4 sm:flex-row">
+            <button ref={ref} type="button" onClick={() => setGate("accepted")} className="flex-1 rounded-full bg-porcelain px-6 py-4 text-base font-semibold text-marine hover:bg-sage">
+              {siteConfig.noticeGate.confirmLabel}
+            </button>
+            <button type="button" onClick={() => setGate("declined")} className="glass-pill rounded-full px-6 py-4 text-base font-medium text-porcelain hover:border-sage">
+              {siteConfig.noticeGate.declineLabel}
+            </button>
+          </div>
         )}
+        <p className="mt-6 text-xs text-ink-muted">
+          <Link href="/terms" onClick={() => setGate("accepted")} className="underline">Terms</Link> · <Link href="/privacy" onClick={() => setGate("accepted")} className="underline">Privacy</Link>
+        </p>
       </div>
     </div>
   );

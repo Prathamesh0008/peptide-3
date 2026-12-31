@@ -19,10 +19,10 @@ export default function CheckoutPage() {
           { label: "Checkout" },
         ]}
       />
-      <h1 className="mb-2 font-serif text-3xl font-semibold text-ink sm:text-4xl">
+      <h1 className="mb-2 font-serif text-2xl font-semibold text-ink sm:text-5xl">
         Demo checkout
       </h1>
-      <p className="mb-8 text-sm text-ink-muted">
+      <p className="mb-8 text-base text-ink-muted">
         Uses server-verified integer paise totals, Indian PIN & mobile validation, and a local payment simulator. No card details are collected.
       </p>
       <CheckoutClient

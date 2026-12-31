@@ -11,10 +11,10 @@ export default function JournalPage() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
       <Breadcrumbs items={[{ label: "Journal" }]} />
-      <h1 className="font-serif text-3xl font-semibold text-ink sm:text-4xl">
+      <h1 className="font-serif text-2xl font-semibold text-ink sm:text-5xl">
         Notes & engineering journal
       </h1>
-      <p className="mt-2 mb-10 max-w-2xl text-sm text-ink-muted">
+      <p className="mt-2 mb-10 max-w-2xl text-base text-ink-muted">
         Short operational notes explaining how Marin Folio models lots, pricing, order timelines and sample PDFs.
       </p>
 
@@ -23,16 +23,16 @@ export default function JournalPage() {
           <Link
             key={art.slug}
             href={`/journal/${art.slug}`}
-            className="group flex flex-col border border-rule bg-white p-6 transition-colors hover:border-marine"
+            className="group flex flex-col border border-rule bg-marine-soft p-6 transition-colors hover:border-marine"
           >
-            <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
+            <div className="flex items-center justify-between font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">
               <span className="text-sage">{art.category}</span>
               <span>{art.publishedAt} · {art.readMinutes} min</span>
             </div>
-            <h2 className="mt-3 font-serif text-xl font-semibold text-ink group-hover:text-sage">
+            <h2 className="mt-4 font-serif text-2xl font-semibold text-ink group-hover:text-sage">
               {art.title}
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+            <p className="mt-2 text-base leading-relaxed text-ink-muted">
               {art.excerpt}
             </p>
           </Link>

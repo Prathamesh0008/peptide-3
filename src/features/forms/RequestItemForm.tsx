@@ -35,30 +35,30 @@ export function RequestItemForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4 border border-rule bg-white p-6 sm:p-8">
+    <form onSubmit={onSubmit} className="space-y-4 border border-rule bg-marine-soft p-6 sm:p-8">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="ri-name" className="block text-xs font-semibold text-marine">Your name</label>
-          <input id="ri-name" required value={name} onChange={(e) => setName(e.target.value)} className="mt-1.5 w-full border border-rule bg-porcelain px-3 py-2.5 text-sm" />
+          <label htmlFor="ri-name" className="block text-xs font-semibold text-porcelain">Your name</label>
+          <input id="ri-name" required value={name} onChange={(e) => setName(e.target.value)} className="mt-2 w-full border border-rule bg-marine px-4 py-2 text-base" />
         </div>
         <div>
-          <label htmlFor="ri-email" className="block text-xs font-semibold text-marine">Email</label>
-          <input id="ri-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="mt-1.5 w-full border border-rule bg-porcelain px-3 py-2.5 text-sm" />
+          <label htmlFor="ri-email" className="block text-xs font-semibold text-porcelain">Email</label>
+          <input id="ri-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="mt-2 w-full border border-rule bg-marine px-4 py-2 text-base" />
         </div>
       </div>
       <div>
-        <label htmlFor="ri-item" className="block text-xs font-semibold text-marine">Item code or reference name</label>
-        <input id="ri-item" required value={itemRef} onChange={(e) => setItemRef(e.target.value)} placeholder="Example: Custom demo sequence ref" className="mt-1.5 w-full border border-rule bg-porcelain px-3 py-2.5 text-sm" />
+        <label htmlFor="ri-item" className="block text-xs font-semibold text-porcelain">Item code or reference name</label>
+        <input id="ri-item" required value={itemRef} onChange={(e) => setItemRef(e.target.value)} placeholder="Example: Custom demo sequence ref" className="mt-2 w-full border border-rule bg-marine px-4 py-2 text-base" />
       </div>
       <div>
-        <label htmlFor="ri-msg" className="block text-xs font-semibold text-marine">Notes / pack size interest</label>
-        <textarea id="ri-msg" rows={4} value={message} onChange={(e) => setMessage(e.target.value)} className="mt-1.5 w-full border border-rule bg-porcelain px-3 py-2.5 text-sm" />
+        <label htmlFor="ri-msg" className="block text-xs font-semibold text-porcelain">Notes / pack size interest</label>
+        <textarea id="ri-msg" rows={4} value={message} onChange={(e) => setMessage(e.target.value)} className="mt-2 w-full border border-rule bg-marine px-4 py-2 text-base" />
       </div>
       <div className="flex flex-wrap items-center gap-4">
-        <button type="submit" disabled={status.kind === "busy"} className="bg-marine px-6 py-2.5 text-sm font-medium text-porcelain hover:bg-marine-soft">
+        <button type="submit" disabled={status.kind === "busy"} className="bg-sage px-6 py-2 text-base font-semibold text-marine hover:bg-porcelain">
           {status.kind === "busy" ? "Saving…" : "Submit catalogue request"}
         </button>
-        {status.msg ? <p role="status" className={`text-sm ${status.kind === "err" ? "text-red-700" : "text-sage"}`}>{status.msg}</p> : null}
+        {status.msg ? <p role="status" className={`text-base ${status.kind === "err" ? "text-red-300" : "text-sage"}`}>{status.msg}</p> : null}
       </div>
     </form>
   );

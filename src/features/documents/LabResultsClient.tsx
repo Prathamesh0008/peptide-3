@@ -63,7 +63,7 @@ export function LabResultsClient({
   return (
     <div className="space-y-14">
       <div>
-        <div className="flex flex-col gap-3 border border-rule bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 border border-rule bg-marine-soft p-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative flex-1 max-w-md">
             <label htmlFor="doc-search" className="sr-only">
               Filter by batch ID or product name
@@ -78,7 +78,7 @@ export function LabResultsClient({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Filter by lot code (e.g. MFL-2601-A) or item…"
-              className="w-full border border-rule bg-porcelain py-2.5 pl-9 pr-3 text-sm text-ink"
+              className="w-full border border-rule bg-marine py-2 pl-9 pr-4 text-base text-ink"
             />
           </div>
           <p className="font-mono text-xs text-ink-muted tabular-nums">
@@ -86,16 +86,16 @@ export function LabResultsClient({
           </p>
         </div>
 
-        <div className="mt-6 overflow-x-auto border border-rule bg-white">
-          <table className="min-w-full divide-y divide-rule text-left text-sm">
-            <thead className="bg-paper-sage font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
+        <div className="mt-6 overflow-x-auto border border-rule bg-marine-soft">
+          <table className="min-w-full divide-y divide-rule text-left text-base">
+            <thead className="bg-marine-soft/80 font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">
               <tr>
-                <th className="px-4 py-3">Batch Code</th>
-                <th className="px-4 py-3">Product</th>
-                <th className="px-4 py-3">Sample Field</th>
-                <th className="px-4 py-3">Issued</th>
-                <th className="px-4 py-3">Status</th>
-                <th className="px-4 py-3 text-right">Action</th>
+                <th className="px-4 py-4">Batch Code</th>
+                <th className="px-4 py-4">Product</th>
+                <th className="px-4 py-4">Sample Field</th>
+                <th className="px-4 py-4">Issued</th>
+                <th className="px-4 py-4">Status</th>
+                <th className="px-4 py-4 text-right">Action</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-rule">
@@ -107,11 +107,11 @@ export function LabResultsClient({
                 </tr>
               ) : (
                 filtered.map((doc) => (
-                  <tr key={doc.id} className="hover:bg-porcelain/60">
-                    <td className="whitespace-nowrap px-4 py-3.5 font-mono text-xs font-semibold text-ink">
+                  <tr key={doc.id} className="hover:bg-marine/60">
+                    <td className="whitespace-nowrap px-4 py-4 font-mono text-xs font-semibold text-ink">
                       {doc.batchCode}
                     </td>
-                    <td className="px-4 py-3.5">
+                    <td className="px-4 py-4">
                       <Link
                         href={`/products/${doc.productSlug}`}
                         className="font-medium text-ink hover:text-sage hover:underline underline-offset-4"
@@ -119,28 +119,28 @@ export function LabResultsClient({
                         {doc.productName}
                       </Link>
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3.5 text-xs text-ink-muted">
+                    <td className="whitespace-nowrap px-4 py-4 text-xs text-ink-muted">
                       {doc.purityDemoValue}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3.5 font-mono text-xs text-ink-muted tabular-nums">
+                    <td className="whitespace-nowrap px-4 py-4 font-mono text-xs text-ink-muted tabular-nums">
                       {doc.issuedDate}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3.5">
+                    <td className="whitespace-nowrap px-4 py-4">
                       <span
-                        className={`inline-block px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] ${
+                        className={`inline-block px-2 py-0.5 font-mono text-xs font-semibold uppercase tracking-[0.1em] ${
                           doc.status === "available"
-                            ? "bg-paper-sage text-sage"
+                            ? "bg-marine-soft/80 text-sage"
                             : doc.status === "missing"
-                              ? "bg-amber-100 text-amber-900"
-                              : "bg-paper-sage text-ink-muted"
+                              ? "border border-amber-400/40 bg-amber-950/90 text-amber-300"
+                              : "bg-marine-soft/80 text-ink-muted"
                         }`}
                       >
                         {doc.status}
                       </span>
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3.5 text-right">
+                    <td className="whitespace-nowrap px-4 py-4 text-right">
                       {doc.status === "available" ? (
-                        <div className="inline-flex items-center gap-3">
+                        <div className="inline-flex items-center gap-4">
                           <a
                             href={`/api/documents/${doc.id}/pdf?inline=1`}
                             target="_blank"
@@ -152,7 +152,7 @@ export function LabResultsClient({
                           </a>
                           <a
                             href={`/api/documents/${doc.id}/pdf`}
-                            className="inline-flex items-center gap-1 bg-marine px-2.5 py-1.5 text-xs font-semibold text-porcelain hover:bg-marine-soft"
+                            className="inline-flex items-center gap-1 bg-sage px-2 py-2 text-xs font-semibold text-marine hover:bg-porcelain"
                           >
                             <Download className="h-3.5 w-3.5" aria-hidden="true" />
                             PDF
@@ -165,7 +165,7 @@ export function LabResultsClient({
                             setReqBatch(doc.batchCode);
                             document.getElementById("request")?.scrollIntoView({ behavior: "smooth" });
                           }}
-                          className="text-xs font-semibold text-amber-800 underline underline-offset-4 hover:text-ink"
+                          className="text-xs font-semibold text-amber-300 underline underline-offset-4 hover:text-porcelain"
                         >
                           Request copy
                         </button>
@@ -182,7 +182,7 @@ export function LabResultsClient({
       {/* Batch document request form */}
       <section
         id="request"
-        className="border border-rule bg-white p-6 sm:p-8 scroll-mt-24"
+        className="border border-rule bg-marine-soft p-6 sm:p-8 scroll-mt-24"
       >
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-sage">
           Missing Record Queue
@@ -190,7 +190,7 @@ export function LabResultsClient({
         <h2 className="mt-2 font-serif text-2xl font-semibold text-ink">
           Request a batch document
         </h2>
-        <p className="mt-1.5 text-sm text-ink-muted">
+        <p className="mt-2 text-base text-ink-muted">
           Submit a product code or batch identifier (e.g. <span className="font-mono">MFL-2608-P</span>). Saved to SQLite and logged to the local outbox.
         </p>
 
@@ -204,7 +204,7 @@ export function LabResultsClient({
               required
               value={reqName}
               onChange={(e) => setReqName(e.target.value)}
-              className="mt-1.5 w-full border border-rule bg-porcelain px-3 py-2.5 text-sm text-ink"
+              className="mt-2 w-full border border-rule bg-marine px-4 py-2 text-base text-ink"
             />
           </div>
           <div>
@@ -217,7 +217,7 @@ export function LabResultsClient({
               required
               value={reqEmail}
               onChange={(e) => setReqEmail(e.target.value)}
-              className="mt-1.5 w-full border border-rule bg-porcelain px-3 py-2.5 text-sm text-ink"
+              className="mt-2 w-full border border-rule bg-marine px-4 py-2 text-base text-ink"
             />
           </div>
           <div>
@@ -230,7 +230,7 @@ export function LabResultsClient({
               value={reqBatch}
               onChange={(e) => setReqBatch(e.target.value)}
               placeholder="MFL-2608-P"
-              className="mt-1.5 w-full border border-rule bg-porcelain px-3 py-2.5 font-mono text-sm text-ink"
+              className="mt-2 w-full border border-rule bg-marine px-4 py-2 font-mono text-base text-ink"
             />
           </div>
           <div>
@@ -242,22 +242,22 @@ export function LabResultsClient({
               value={reqNote}
               onChange={(e) => setReqNote(e.target.value)}
               placeholder="Any context for the admin desk"
-              className="mt-1.5 w-full border border-rule bg-porcelain px-3 py-2.5 text-sm text-ink"
+              className="mt-2 w-full border border-rule bg-marine px-4 py-2 text-base text-ink"
             />
           </div>
           <div className="sm:col-span-2 flex flex-wrap items-center gap-4">
             <button
               type="submit"
               disabled={reqState.kind === "busy"}
-              className="bg-marine px-5 py-2.5 text-sm font-semibold text-porcelain hover:bg-marine-soft disabled:opacity-60"
+              className="bg-sage px-6 py-2 text-base font-semibold text-marine hover:bg-porcelain disabled:opacity-60"
             >
               {reqState.kind === "busy" ? "Submitting…" : "Submit batch request"}
             </button>
             {reqState.msg ? (
               <p
                 role="status"
-                className={`text-sm ${
-                  reqState.kind === "err" ? "text-red-700" : "text-sage"
+                className={`text-base ${
+                  reqState.kind === "err" ? "text-red-300" : "text-sage"
                 }`}
               >
                 {reqState.msg}
