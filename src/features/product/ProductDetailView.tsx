@@ -268,7 +268,7 @@ export function ProductDetailView({
               No external clinical or efficacy publications are cited for fictional demonstration entries.
             </p>
             <ul className="mt-4 space-y-2 text-xs text-ink-muted">
-              {(topic?.sources ?? [{ code: "DEMO-INTERNAL", note: "Local SQLite seed descriptor only." }]).map((s) => (
+              {(topic?.sources ?? [{ code: "REF-INDEX", note: "Internal reference specification sheet (sample)." }]).map((s) => (
                 <li key={s.code}>
                   <span className="font-mono font-semibold text-porcelain">{s.code}</span> — {s.note}
                 </li>

@@ -107,7 +107,7 @@ export const researchTopics: ResearchTopic[] = [
       { label: "Entries", value: "3 demo sets" },
       { label: "Threshold", value: "₹9,000 free ship" },
       { label: "Pack options", value: "3× / 4× / 6×" },
-      { label: "Totals", value: "Integer paise" },
+      { label: "Totals", value: "Exact INR" },
     ],
     productSlugs: [
       "mf-301-tri-volume-set",
@@ -135,14 +135,14 @@ export const researchTopics: ResearchTopic[] = [
     summary:
       "How every downloadable sample PDF is generated on demand and stamped clearly as synthetic demo data.",
     context:
-      "Rather than linking static mock screenshots, Marin Folio streams real watermarked PDFs via pdf-lib and tracks missing records honestly inside the SQLite database.",
+      "Rather than linking static mock screenshots, Marin Folio provides downloadable watermarked sample PDFs and tracks missing records transparently.",
     image: "/images/topic-records.webp",
     imageAlt: "Illustrated Marin Folio document sheet with sage header bar and watermark",
     highlights: [
-      { label: "PDF engine", value: "pdf-lib (server)" },
+      { label: "Format", value: "Watermarked PDF" },
       { label: "Watermark", value: "Every page" },
       { label: "Archive state", value: "Explicitly tagged" },
-      { label: "Request flow", value: "Saved to SQLite" },
+      { label: "Request flow", value: "Operations desk" },
     ],
     productSlugs: ["mf-101-alpha-folio-ref", "mf-203-archived-lot", "mf-204-pending-entry"],
     glossaryTerms: [
@@ -208,8 +208,8 @@ export const qualityStandards = [
   },
   {
     num: "III",
-    title: "Atomic local commerce rules",
-    body: "Integer paise arithmetic, IMMEDIATE SQLite transactions and idempotent checkout submissions keep cart, receipt and stock in agreement.",
+    title: "Atomic order consistency",
+    body: "Exact INR line calculations, atomic inventory updates and idempotent checkout submissions keep cart, receipt and stock in agreement.",
   },
   {
     num: "IV",

@@ -21,14 +21,14 @@ export const siteConfig = {
   name: "Marin Folio",
   wordmark: "Marin Folio",
   legalLabel: "Marin Folio Research Index (Fictional Demo Storefront)",
-  tagline: "Research topic index paired with traceable demo reference volumes.",
+  tagline: "Research topic index paired with traceable reference volumes.",
   description:
     "Marin Folio is a standalone fictional research-library and peptide storefront demonstration for India in INR.",
   port: 3002,
   baseUrl: process.env.SITE_URL || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://127.0.0.1:3002"),
   locale: "en-IN",
   currency: "INR" as const,
-  demoBadge: "DEMO INDEX · FICTIONAL CATALOGUE",
+  demoBadge: "PREVIEW INDEX · SAMPLE DATA · INR",
   demoDisclaimer:
     "Publication-style demonstration storefront only. All items, topics, citations, sample PDFs, payments and orders are fictional placeholders. Not for human or veterinary use.",
   noticeGate: {

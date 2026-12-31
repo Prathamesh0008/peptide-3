@@ -10,10 +10,10 @@ import { getCategories, getProducts } from "@/server/queries";
 export const dynamic = "force-dynamic";
 
 const HIGHLIGHTS = [
-  { icon: Clock, title: "Simulated Dispatch", sub: "12h demo workflow" },
-  { icon: CheckCircle2, title: "Explicit Labels", sub: "Synthetic demo fields" },
-  { icon: FileText, title: "Per-Batch PDF", sub: "Watermarked sample" },
-  { icon: PackageCheck, title: "Topic Traceability", sub: "Bidirectional links" },
+  { icon: Clock, title: "Rapid Dispatch", sub: "12h processing window" },
+  { icon: CheckCircle2, title: "Structured Specs", sub: "Clear pack descriptors" },
+  { icon: FileText, title: "Batch Documentation", sub: "Downloadable sample PDFs" },
+  { icon: PackageCheck, title: "Topic Traceability", sub: "Cross-linked records" },
 ];
 
 export default function HomePage() {
@@ -26,7 +26,8 @@ export default function HomePage() {
       {/* Full-width cinematic dark marine hero banner matching primepeptide.in */}
       <section className="relative overflow-hidden border-b border-rule">
         <Image
-          src="/images/folio-cover.webp"
+          src="/images/folio-cover.webp?v=3"
+          unoptimized
           alt="Deep marine laboratory vial banner with layered architectural glass panes"
           fill
           priority
@@ -45,7 +46,7 @@ export default function HomePage() {
               From research topic to traceable reference pack.
             </h1>
             <p className="text-base text-ink-muted">
-              Marin Folio pairs a publication-style subject index with fictional laboratory reference entries, linkable documentation sections and atomic local checkout.
+              Marin Folio pairs a publication-style subject index with laboratory reference packs, structured specification dossiers, and traceable batch records.
             </p>
             <div className="flex flex-wrap gap-4 pt-2">
               <Link href="/shop" className="inline-flex items-center gap-2 rounded-full bg-porcelain px-8 py-4 text-base font-semibold text-marine hover:bg-sage">
@@ -144,7 +145,7 @@ export default function HomePage() {
               <div className="glass-card flex flex-wrap items-center justify-between gap-4 rounded-2xl p-6">
                 <div>
                   <h3 className="font-serif text-2xl text-porcelain">Need an unlisted item?</h3>
-                  <p className="text-base text-ink-muted">Saved locally in SQLite for admin review.</p>
+                  <p className="text-base text-ink-muted">Submit a custom sourcing brief for desk review.</p>
                 </div>
                 <Link href="/request-item" className="rounded-full bg-porcelain px-6 py-4 text-xs font-semibold uppercase tracking-wider text-marine hover:bg-sage">
                   Request item

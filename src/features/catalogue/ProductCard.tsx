@@ -13,16 +13,18 @@ export function ProductCard({ product, topicSlug }: { product: ProductRecord; to
   const href = topicSlug ? `/products/${product.slug}?topic=${encodeURIComponent(topicSlug)}` : `/products/${product.slug}`;
 
   return (
-    <article className="glass-card group flex h-full flex-col overflow-hidden rounded-2xl transition-all hover:border-sage">
+    <article className="glass-card group flex h-full flex-col overflow-hidden rounded-xl transition-all hover:border-sage">
       <Link href={href} className="relative aspect-square w-full overflow-hidden bg-marine-soft">
         <Image
-          src={product.imageUrl}
+          src={`${product.imageUrl}?v=3`}
+          unoptimized
           alt={`${product.name} studio photograph`}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+          className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
         />
-        <span className="absolute left-4 top-4 rounded-full border border-white/25 bg-marine/90 px-4 py-2 font-mono text-xs font-semibold uppercase text-porcelain backdrop-blur-md">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0b1626] via-[#0b1626]/40 to-transparent" aria-hidden="true" />
+        <span className="absolute left-4 top-4 rounded-md border border-white/20 bg-marine/90 px-2 py-1 font-mono text-xs font-semibold uppercase tracking-wide text-porcelain backdrop-blur-md">
           {product.shortCode}
         </span>
       </Link>
@@ -51,7 +53,7 @@ export function ProductCard({ product, topicSlug }: { product: ProductRecord; to
                 productName: product.name, variantLabel: primary.label, sku: primary.sku,
                 imageUrl: product.imageUrl, unitPricePaise: primary.pricePaise,
               })}
-              className="rounded-full bg-porcelain px-6 py-2 text-xs font-semibold text-marine transition-colors hover:bg-sage"
+              className="rounded-md bg-sage px-4 py-2 text-xs font-semibold text-marine transition-colors hover:bg-porcelain"
             >
               Quick add
             </button>

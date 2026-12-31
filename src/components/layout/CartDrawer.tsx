@@ -26,7 +26,7 @@ export function CartDrawer() {
         <div className="flex items-center justify-between border-b border-rule bg-marine-soft/80 px-6 py-4">
           <div>
             <h2 className="font-serif text-2xl text-porcelain">Selected Entries ({itemCount})</h2>
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-sage">Fictional Demo Totals · INR</p>
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-sage">Sample Catalogue · INR</p>
           </div>
           <button ref={closeRef} type="button" onClick={() => setCartOpen(false)} aria-label="Close cart" className="p-2 text-porcelain hover:text-sage">
             <X className="h-5 w-5" />
