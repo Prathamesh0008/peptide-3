@@ -25,7 +25,7 @@ export const siteConfig = {
   description:
     "Marin Folio is a standalone fictional research-library and peptide storefront demonstration for India in INR.",
   port: 3002,
-  baseUrl: process.env.SITE_URL || "http://127.0.0.1:3002",
+  baseUrl: process.env.SITE_URL || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://127.0.0.1:3002"),
   locale: "en-IN",
   currency: "INR" as const,
   demoBadge: "DEMO INDEX · FICTIONAL CATALOGUE",
